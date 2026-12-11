@@ -1,0 +1,27 @@
+0.00 0.00 0.00 1/332 17835  1min 5min 15min
+telaak@bioclient8:~> 
+
+
++---[RSA 3072]----+ ssh key zum einlogen für das bash skript
+|       .  o..o=oX|
+|        E. o + oX|
+|        ... ..+oB|
+|         +...*.O.|
+|        S =o+ % .|
+|         =.= * + |
+|        . . * . .|
+|             o . |
+|            o.   |
++----[SHA256]-----+
+
+ls ~/.ssh/
+id_rsa  id_rsa.pub  known_hosts
+
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys # verzeichnis für alle bioclients
+chmod 600 ~/.ssh/authorized_keys.  meinen key als authorized key
+
+wir machen dass damit unser skript auf allen bioclient servern laufen kann ohne passwort zu brauchen
+
+
+
+chmod +x load_avg.sh.  datei erlauben

@@ -1,0 +1,20 @@
+Index-Dateien erstellen: ich war in /mnt/extstud/praktikum/bioprakt und habe diesen befehl aufgerufen: 
+
+Software/blast/blast-2.8.1/makeblastdb -in Data/Genomes/Mycoplasma_genitalum_protein.faa -dbtype prot -out progprakt-12/Solution2/Assignment12/Blast_Index
+
+Dann auf Uniprot nach ATP Synthase homo sapiens gesucht um query seuquenz zu finden und gespeichert mit diesem befehl:
+
+curl -o progprakt-12/Solution2/Assignment12/query_protein.fasta https://rest.uniprot.org/uniprotkb/P00846.fasta
+
+Dann blastp aufgerufen für alignment mit folgendem befehl um eine xml zu erstellen:
+
+Software/blast/blast-2.8.1/blastp -query progprakt-12/Solution2/Assignment12/query_protein.fasta -db progprakt-12/Solution2/Assignment12/Blast_Index -out progprakt-12/Solution2/Assignment12/result.xml -outfmt 5
+
+und um tsv zu erstellen:
+
+Software/blast/blast-2.8.1/blastp -query progprakt-12/Solution2/Assignment12/query_protein.fasta -db progprakt-12/Solution2/Assignment12/Blast_Index -out progprakt-12/Solution2/Assignment12/result.tsv -outfmt 6
+
+Output in tsv hat folgendes format:
+
+qseqid  sseqid  pident  length  mismatch    gapopen qstart  qend    sstart  send    evalue  bitscore
+x    x          identität   länge align      lücken

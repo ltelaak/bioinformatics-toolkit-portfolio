@@ -1,0 +1,51 @@
+-- SQLBook: Code
+CREATE Table Sequenz (
+    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    sequenz MEDIUMTEXT NOT NULL,
+    art VARCHAR(10) NOT NULL,
+    quelle_db VARCHAR(30) NOT NULL,
+    quelle_id VARCHAR(30) NOT NULL,
+    organismus VARCHAR(50)
+);
+
+CREATE Table Organismus (
+    name VARCHAR(50) PRIMARY KEY
+);
+
+CREATE TABLE Protein (
+    id INTEGER PRIMARY KEY
+);
+
+CREATE TABLE Keywords (
+    id INTEGER,
+    keyword VARCHAR(50),
+
+    PRIMARY KEY(id, keyword)
+);
+
+CREATE TABLE ORF (
+    orf_id VARCHAR(50) PRIMARY KEY,
+    genome_id INTEGER,
+    strand VARCHAR(1),
+    start INTEGER,
+    end INTEGER
+);
+-- SQLBook: Code
+CREATE TABLE Alignment (
+    pdb_id VARCHAR(4) NOT NULL,
+    pdb_chain VARCHAR(3) NOT NULL,
+    family VARCHAR(100) NOT NULL,
+    aligned_sequence TEXT NOT NULL,
+    sequence_id INTEGER NOT NULL,
+    PRIMARY KEY(pdb_id, pdb_chain, family)
+);
+
+CREATE TABLE SecondaryStructure (
+    pdb_id VARCHAR(4) NOT NULL,
+    pdb_chain VARCHAR(3) NOT NULL,
+    family VARCHAR(100) NOT NULL,
+    secondary_structure_sequence TEXT NOT NULL,
+    sequence_id INTEGER NOT NULL,
+    PRIMARY KEY(pdb_id, pdb_chain, family)
+);
+

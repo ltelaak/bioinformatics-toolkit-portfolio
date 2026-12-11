@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Prosite Pattern (Assignment7)</title>
+        <link rel=" stylesheet" href="../Assignment3/main.css">
+    </head>
+    <body>
+        <section class ="header">
+            <h1>Prosite Pattern Scanner</h1>
+            <p>Suche nach Prosite Pattern in Fasta file.</p>
+        </section>
+
+        <nav class="navigation">
+            <h2>Navigation:</h2>
+            <ul>
+                <li><a href="../Assignment3/mainWebsite.html">Home</a></li>  
+            </ul>
+        </nav>
+        <section>
+            <h2>Eingabe</h2>
+            <form action="cgi-bin/psscan.py"method="post">
+            <label><strong>FASTA-Sequenz:</strong></label><br>
+                <textarea name="fasta" rows="8" cols="60" 
+                    placeholder=">seq1&#10;ACGT..."></textarea>
+                <br><br>
+
+                <label><strong>Pattern-Eingabe:</strong></label><br>
+                <input type="radio" name="mode" value="pattern" checked> Prosite-Pattern&nbsp;&nbsp;
+                <input type="radio" name="mode" value="web"> PROSITE-ID (z.B. PS00017)
+                <br><br>
+                <input type="text" name="query" size="50" 
+                    placeholder="z.B. [AG]-x(4)-G-K-[ST] oder PS00017">
+                <br><br>
+
+                <input type="submit" value="Scannen">
+            </form>
+
+        </section>
+    </body>
+</html>

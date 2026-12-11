@@ -1,0 +1,113 @@
+python3 visualize_all.py --id 1MBN 1BAF 1TIM 256b --output bilder
+
+424 translations loaded
+548 translations loaded
+Jmol version 16.3.49  2026-02-12 11:47
+Executing script from file: /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpo5v2_ely
+jmolapp evalfilearsgs  /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpo5v2_ely
+Executing script: ;exitJmol;
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpo5v2_ely
+
+FileManager.getAtomSetCollectionFromFile(/var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpr50_zhef.pdb)
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpr50_zhef.pdb
+The Resolver thinks Pdb
+1MBN Anteil AS in Sekundaerstruktur 0.7712
+1MBN Abstand C_alpha 24.5817
+1MBN Abstand C_beta 19.7808
+1MBN X-Groesse 42.7000
+1MBN Y-Groesse 38.9000
+1MBN Z-Groesse 38.9000
+1MBN Volumen 64614.0670
+424 translations loaded
+548 translations loaded
+Jmol version 16.3.49  2026-02-12 11:47
+Executing script from file: /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpya1yxao3
+jmolapp evalfilearsgs  /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpya1yxao3
+Executing script: ;exitJmol;
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpya1yxao3
+
+FileManager.getAtomSetCollectionFromFile(/var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmp12ghvetq.pdb)
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmp12ghvetq.pdb
+The Resolver thinks Pdb
+1BAF Anteil AS in Sekundaerstruktur 0.6218
+1BAF Abstand C_alpha 59.8047
+1BAF Abstand C_beta 59.3701
+1BAF X-Groesse 60.9250
+1BAF Y-Groesse 73.3050
+1BAF Z-Groesse 52.4900
+1BAF Volumen 234425.9630
+424 translations loaded
+548 translations loaded
+Jmol version 16.3.49  2026-02-12 11:47
+Executing script from file: /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmps07n5lqs
+jmolapp evalfilearsgs  /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmps07n5lqs
+Executing script: ;exitJmol;
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmps07n5lqs
+
+FileManager.getAtomSetCollectionFromFile(/var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmp0vvrhk6m.pdb)
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmp0vvrhk6m.pdb
+The Resolver thinks Pdb
+1TIM Anteil AS in Sekundaerstruktur 0.7935
+1TIM Abstand C_alpha 69.1563
+1TIM Abstand C_beta 70.1587
+1TIM X-Groesse 53.6660
+1TIM Y-Groesse 76.7600
+1TIM Z-Groesse 48.1300
+1TIM Volumen 198266.8260
+424 translations loaded
+548 translations loaded
+Jmol version 16.3.49  2026-02-12 11:47
+Executing script from file: /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmp5iyjinym
+jmolapp evalfilearsgs  /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmp5iyjinym
+Executing script: ;exitJmol;
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmp5iyjinym
+
+FileManager.getAtomSetCollectionFromFile(/var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpgn0ajoe5.pdb)
+FileManager opening file /var/folders/p9/bnvhclxx6jv7lch9tjspj1jw0000gn/T/tmpgn0ajoe5.pdb
+The Resolver thinks Pdb
+256b Anteil AS in Sekundaerstruktur 0.8019
+256b Abstand C_alpha 24.8643
+256b Abstand C_beta 24.5055
+256b X-Groesse 45.3570
+256b Y-Groesse 57.7580
+256b Z-Groesse 46.7310
+256b Volumen 122422.5842
+luistelaak@MacBook-Pro-2 Assignment10 % 
+
+
+
+ERGEBNIEES ZSM:
+(mit "cartoon structure" gefärbt: Pink=alpha helix, gelb= beta sheet, weiß = loop)
+
+1MBN: SS anteil : 0.77
+Visuell: fast nur pink-->großteil Helizes, mit verbindenen weißen loops
+Loops=0.23 anteil nicht SS AS
+
+-->77% helix
+In CATH steht : mainly alpha--> stimmt
+
+
+1BAF: SS anteil:0.62
+Visuell: fast nur gelb --> großteil sheet mit ein paar helizes
+Loops= 0.38 anteil der nicht SS AS
+
+-->ungefähr 58% sheet, 4% helix
+In CATH steht : mainly beta--> stimmt
+
+256b: SS Anteil: 0.80
+Visuell: nur oink zu sehen--> Helix
+Loops=0.2 anteil der nicht SS AS
+
+-->80% Helix
+
+In CATH steht : mainly alpha --> stimmt
+
+1TIM: SS Anteil:0.79
+Visuell: gemischt. sowohl pink als auch gelb--> mischung aus Helix und sheet
+Loops= 0.21 anteil der nicht SS AS
+
+-->40% sheet+40% Helix ungefähr
+
+In CATH steht: Alpha-Beta --> stimmt
+
+

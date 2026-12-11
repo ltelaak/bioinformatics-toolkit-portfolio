@@ -1,0 +1,55 @@
+cat Solution1/Assignment13/E_coli_crispr.fasta \
+    Solution1/Assignment13/Helobacter_crispr.fasta \
+    Solution1/Assignment13/Myobacterium_crispr.fasta \
+    Solution1/Assignment13/Pseudomonas_crispr.fasta \
+    > Solution2/Assignment13/all_crispr.fasta
+
+Wir prüfen damit, ob crispr sequenzen(bakterielles immunsystem) die wir in bakterien gefunden haben auch im menschlichen genom vorkommen.
+ds ist wichtig falls ein crispr werkzeug, was z.B. die 23mers ausschneidet
+auf ein menschliches genom angewandt wird und damit das genom verändert.
+das wird verstärkt durch die suche von cas9 was mit 3 msmatches auch noch ausschneidet
+
+man prüft also ob cas9 auch im menschlichen genom schneiden würde, sprch man sucht nach crispr sequenzen mit bi zu 3 mismatches im human genome
+
+
+./bowtie -v 3 -f --sam indexes/hg19 ~/all_crispr.fasta > ~/output.sam
+
+
+Im bowtie1.3 ordner 
+
+./bowtie -v 3 -f --sam indexes/hg19 all_crispr.fasta > output.sam
+all_crispr zuerst reinkopiert
+
+scp -P 12 ~/Downloads/all_crispr.fasta telaak@bioclient8.bio.ifi.lmu.de:~/
+liegt im home : /home/t/telaak/all_crispr.fasta
+
+1.alle 4 fastas mit den crispr sequenzen zusammengefügt.
+2.auf den server kopiert scp -P 12 ~/Downloads/all_crispr.fasta telaak@bioclient8.bio.ifi.lmu.de:~/
+liegt im home : /home/t/telaak/all_crispr.fasta
+
+3.auf dem server dann in den bowtie ordner /mnt/exstud...
+bowtie -x ref_index -U reads.fastq -S out.sam (index als bowtie file)
+4. dort dann aufrufen ./bowtie -v 3 -f --sam indexes/hg19 ~/all_crispr.fasta > ~/output.sam ( aligned all_crispr mit der bowtie file und schrebt in output)
+5.bowtie geht jede sequenz in all_crispr(alle mit 23 nukleotiden)durch un schaut nach matches in hg19
+dann ist output.sam eine kombintion aus crispr sequenz und hg.ewbt file MIT INFOS ÜBER POSTITION UND ALIGNMENT
+über wo der match auftaucht. bei uns nur max 1 match!!!!
+
+QR62_RS00005	0	chr10	96995611	255	23M	*	0	0	CCCGCCAGAGCAGAAAATATTGG	IIIIIIIIIIIIIIIIIIIIIII	XA:i:3	MD:Z:4G8T7T1	NM:i:3	XM:i:1
+das heißt laut MD: 0-3 richtig, an pos 4 mismatch. wir haben C, Referenz G, dann 8 richtig, dann mismatch(wir A, referenz T),....
+POSTITION: CHROMOSOM 10, STELLE 96995611 !!!!!!!!
+QR62_RS00005	4	*	0	0	*	*	0	0	CCGCCAGAGCAGAAAATATTGGG	IIIIIIIIIIIIIIIIIIIIIII	XM:i:0
+1 position weiter: FLAG 4 bedeutet kein match
+
+
+Mögliche erweiterung:
+-a bei bowtie würde alle matches ausgeben, also auch mehrere pro sequenz
+bei uns ohne -a, also nur das beste match für jede sequenz!!!
+
+
+
+Setting the index via positional argument will be deprecated in a future release. Please use -x option instead.
+# reads processed: 1229303
+# reads with at least one alignment: 781012 (63.53%)
+# reads that failed to align: 448291 (36.47%)
+Reported 781012 alignments
+

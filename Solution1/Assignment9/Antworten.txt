@@ -1,0 +1,11 @@
+Was ist ChIP-Seq und was ist RNA-seq: Das sind beides next Generation sequencing Methoden
+ChIP-Seq(Chromatin-Immunpräzipitation) identifiziert Protein-DNA-Bindungsstellen im Genom, 
+um z.B. Transkriptionsfaktoren oder Histon Bindestellen zu analysieren. RNA-seq analysiert
+das Transkriptom, um Genexpression einer Zelle oder zu einem Zeitpunkt zu analysieren.
+
+In welcher Zellinie wurden die meisten verschiedenen Antikörper getestet?: in Zellinie "K562" und zwar 167.
+Wofür stehen NFKB, Pol2, und H3K27me3?: Diese drei Faktoren werden als Antikörper in ChIP-seq Expereminten verwendet.
+NFKB ist ein zentraler Transkriptionsfaktor der Immunantwort, Pol2 ist die RNA-Polymerase II, und H3K27me3 ist eine
+Histonmodifikation(Trimethylierung am Lzsin 27 des Histons H3).
+
+

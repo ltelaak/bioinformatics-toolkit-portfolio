@@ -1,0 +1,30 @@
+-- SQLBook: Code
+
+-- SQLBook: Code
+SELECT COUNT(DISTINCT family) FROM Alignment;
+
+#aufgabe 3c.1
+-- SQLBook: Code
+SELECT COUNT(*) FROM Alignment;
+SELECT COUNT(DISTINCT pdb_id, pdb_chain) FROM Alignment;
+#aufgabe 3c.2
+-- SQLBook: Code
+SELECT freq, COUNT(*)
+FROM(SELECT pdb_id, pdb_chain, COUNT(*) AS freq FROM Alignment GROUP BY pdb_id, pdb_chain)t
+GROUP BY freq
+ORDER BY freq;
+#aufgabe 3c.3
+-- SQLBook: Code
+SELECT pdb_id, pdb_chain, COUNT(*) AS freq
+FROM Alignment
+GROUP BY pdb_id, pdb_chain
+HAVING COUNT(*) = (
+    SELECT MAX(freq)
+    FROM (
+        SELECT pdb_id, pdb_chain, COUNT(*) AS freq
+        FROM Alignment
+        GROUP BY pdb_id, pdb_chain
+    ) t
+)
+ORDER BY pdb_id;
+#aufgabe 3c.4

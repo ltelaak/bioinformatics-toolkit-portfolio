@@ -1,0 +1,11 @@
+1.Man merkt, dass die relativen häufigkeite in 7 aus 8 Fällen näher an den tatsächlichen häufigkeiten sind. Das spricht für die itegration der relativen häufigkeiten
+Das macht insbesondere sinn, da diese häufigkeiten von organismus zu organismus sehr stark schwanken können, siehe Verteilung in results.txt.
+2.FC von "CG" in Chromosom 8:
+Hier liegt die größte unterrepresentation vor. nue 23% der vorhergesagten "CG" stellen treten tatsächlich auf. 
+Dies ist auf ein biochemisches phänomen zurüchzuführen, wo Cytosin mit der zeit zu Thymin mutiert.
+Das macht "CG" immer seltener. 
+In bakterien tritt diese phänomen nicht auf, daher ist dort der fc score relativ genau.
+3.FC von "AACCCTGTC" in Chrmosom 8:
+Die starke überrepräsentation im vergleich zur prediction liegt an der verwandschaft zu einem telomer 
+welche sich oft widerholen.
+

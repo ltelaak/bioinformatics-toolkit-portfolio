@@ -1,0 +1,122 @@
+<form action="alignment_cgi.py" method="post" enctype="multipart/form-data">
+  <!DOCTYPE html>
+<html>
+    <head>
+        <title>  Alignment  </title>
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    
+    <body>
+         <section class = "header">
+        <h1>Alignment </h1>
+            <p>Im Folgenden können Sie Proteinsequenzen alinieren und dabei verschiedene Parameter frei wählen.</p>
+        </section>
+
+            <section class = "parameter">    
+            <h2>Parameterauswahl:</h2>
+            <div class = "parametercontainer">
+                <div class = "para">
+                <h3>Algorithmus:</h3>
+                    <input type="radio" name = "algorithm" value = "Gotoh" checked onchange="document.getElementById('gap-open-field').style.display='block'"> Gotoh
+                    <input type="radio" name = "algorithm" value = "nw" onchange="document.getElementById('gap-open-field').style.display='none'"> Needleman-Wunsch
+                </div>
+
+                <div class = "para">   
+                <h3>Alignment Type:</h3>
+                    <div class="group">
+                        <div class="label">
+                            <input type="radio" name = "ali_type" value = "global" checked > Global
+                        </div>
+                        <div class="label">
+                            <input type="radio" name = "ali_type" value = "local" checked > Local
+                        </div>
+                        <div class="label">
+                            <input type="radio" name = "ali_type" value = "freeshift" checked > Freeshift
+                        </div>
+                    </div>
+                </div>
+
+                <div class = "para">
+                <h3>Scoring System</h3>
+                <div class="group">
+                    <div id = "gap-open-field">
+                    <label>Gap Open:</label>
+                    <input type="number" name = "go" placeholder = "z.B: -12">
+                    </div>
+                    <label>Gap Extend:</label>
+                    <input type="number" name = "ge" placeholder = "z.B: -1">
+                    Substitution Matrix(.mat /.txt)
+                    <input type="file" name="sub_matrix" accept =".mat, .txt">
+                </div>
+                </div>
+
+                <div class = "para">
+                    <h3>Input Type:</h3>
+                    <div class="group">
+                        <div class="label">
+                            <input type="radio" name = "input_type" value = "file" checked 
+                            onchange="document.getElementById('paste-field').style.display='none';
+                            document.getElementById('upload-field').style.display='block'"> Datei hochladen
+                        </div>
+                        <div class="label">
+                            <input type="radio" name = "input_type" value = "text" 
+                            onchange="document.getElementById('paste-field').style.display='block';
+                            document.getElementById('upload-field').style.display='none'"> Text einfügen
+                        </div>
+                        <div class="label">
+                            <input type="radio" name = "inpu_type" value = "database"> get Input from a Database
+                        </div>
+                    </div>
+                </div>
+
+                <div class="para">
+                    <h3>Data:</h3>
+                    <div class="group">
+
+                        <!-- Upload -->
+                        <div id="upload-field">
+                            Sequenz Pairs (.pairs):
+                            <input type="file" name="sequence_pairs" accept=".pairs">
+                            Seqlib File (.seqlib):
+                            <input type="file" name="seqlib" accept=".seqlib">
+                        </div>
+
+                        <!-- Paste - standardmäßig versteckt -->
+                        <div id="paste-field" style="display:none">
+                            <label>Sequenzen mit Id's:</label>
+                            <textarea name="seq_input" rows="6" cols="40" placeholder=">id1
+MVLSPADKTNVKAAWGKVGAHAGEY
+>id2
+GIGAVLKVLTTGLPALISWIKRKR"></textarea>
+                            <label>Id Paare:</label>
+                            <textarea name="pairs" rows="6" cols="40" placeholder="id1 id2
+id1 id3"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            
+            <div style="text-align: center; margin: 20px;">
+                <button type="submit">Alignment starten</button>
+            </div>
+
+            </div>
+            </section>
+            
+            <nav class = "navigation">
+                <h2>Navigation:</h2>
+                <ul>
+                    <li><a href="mainWebsite.html">Home</a></li>
+                    <li><a href="task_1,2_cgi/spkeyword.html"> spkeyword</a></li>
+                    <li><a href="task_1,2_cgi/genome2orf_cgi.py">genome2protein</a></li>
+                    <li><a href="task_1,2_cgi/acsearch_cgi.py">AC Search</a></li>
+                    <li><a href="task_1,2_cgi/genome_length_cgi.py">Genome Length</a></li>
+                    <li><a href="task_1,2_cgi/psscan_cgi.py">PSScan</a></li>
+                    <li><a href="task_1,2_cgi/homstrad_lookup_cgi.py">Homstrad Lookup</a></li>
+                </ul>
+            </nav>
+    </body>
+</html>  
+</form>

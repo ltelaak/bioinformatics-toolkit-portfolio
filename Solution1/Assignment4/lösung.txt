@@ -1,0 +1,15 @@
+BLAST:
+	welche Organismen: aus Ergebnissen folgt human Coronavirus 2019 synonyme: SARS-CoV2 COVID-19 Virus, Severe acute respiratory
+	syndrome coronavirus 2 bzw allgemeiner: Viren -> riboviren ->….-> coronavirae
+	wie viele Sequenzen: gesucht in core_nt database mit 121,176,257 sequenzen aus search search summary folgt 120,070,683 durchsucht
+	was sind e values: evalues sagen aus wie viele alignments mit gleich gutem oder besseren score erwartet werden wenn man eine zufällige
+	sequence gleicher länge auf die gleiche Datenbank aligniert
+	gene name: alignment schauen welche Positionen und in Genebank Seite schauen welches gen an welcher Position —> größtenteils
+	gene=S also Spike Protein aber auch ORF3a
+
+PUBMED: Artikel suchen mit Kennwörtern sars cov 2 und s glycoprotein wie es auf genebank als product von gene s stand gefundener Artikel:
+
+Walls AC, Park YJ, Tortorici MA, Wall A, McGuire AT, Veesler D.
+Structure, Function, and Antigenicity of the SARS-CoV-2 Spike Glycoprotein. Cell. 2020 Apr 16;181(2):281-292.e6.
+doi: 10.1016/j.cell.2020.02.058. Epub 2020 Mar 9. Erratum in: Cell. 2020 Dec 10;183(6):1735. doi: 10.1016/j.cell.2020.11.032. 
+PMID: 32155444; PMCID: PMC7102599.

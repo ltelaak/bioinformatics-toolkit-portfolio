@@ -1,0 +1,33 @@
+Jmol ist ein Programm zur darstellung von 3D strukturen von Proteinen aus PDB dateien
+
+Funktionen:
+1.Sekundärstruktur als "Cartoon"(BILD)darstellen
+2.Diese bilder exportieren(jpeg,png)
+
+WICHTIG!! 
+html option integrieren.
+falls --html, ausgabe auf website im html vormat
+falls nicht, ausgabe per BILD(jpeg,png)
+
+Aufruf:
+Darstellen:
+cartoon only: Sekündärstruktur
+spacefill:Kugel
+wireframe only: drahtgitter
+
+Färben:
+color structure: standart
+color chain :jede chain anders
+
+SPEICHERN ALS PNG:
+write image png 4hhb_cartoon.png
+write image png "/Users/luistelaak/Library/Mobile Documents/com~apple~CloudDocs/UNI/blockteil-gruppe-12/Solution2/Assignment9/4hhb_cartoon.png"
+
+Selektion:
+select chain = "A" : nur eine kette
+select protein: nur protein(ohne H2O)
+select all:alles
+
+
+select + color:
+select chain = "B";color green

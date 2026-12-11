@@ -1,0 +1,50 @@
+Frage 1:
+#Numbers of Families in Homestrad
+#Wir zählen wie viele eindeutige Familien in der Spalte family in der Alignment Relation vorkommen
+MySQL 1: SELECT COUNT(DISTINCT family) FROM Alignment;
+Answer 1:	1031
+
+Frage2:
+#Erste Anfrage: will die Anzahl der Sequenzen in allen Familien Alignments
+#Zweite Anfrage: will die Anzahl der verschiedene Sequenzen 
+MySQL 2: SELECT COUNT(*)FROM Alignment;
+MySQL2: SELECT COUNT(DISTINCT pdb_id, pdb_chain)FROM Alignment;
+Answer 2:	3456	3078
+
+Frage3:
+# Erste Anfrage: Zählt für jedes Protein die Anzahl wie oft es in Alignment vorkommt
+# Zweite Anfrage: nimmt die erste Anfrage als Ursprung gruppiert sie nach Frequenz und zählt das vorkommen der jeweiligen Frequenz
+MySQL 3: SELECT pdb_id, COUNT(*) AS freq FROM Alignment GROUP BY pdb_id;
+MySQL3: SELECT freq, COUNT(*)
+		FROM(
+			SELECT pdb_id, COUNT(*) AS freq
+			FROM Alignment
+			GROUP BY pdb_id	
+			) t
+		GROUP BY freq
+		ORDER BY freq;
+Answer 3:	( 1: 2884 )	( 2: 55 )	( 3: 110 )	( 4: 18 )	( 5: 6 )	( 6: 5 )
+
+Frage4:
+#Erste Anfrage: sucht das Protein welches am häufigsten vorkommt
+#Zweite Anfrage: sucht alle Proteine die genau so oft vorkommen wie das Protein dass am häufigsten vorkommt
+MySQL4:	SELECT MAX(freq) AS max_freq
+		FROM (
+    			SELECT pdb_id, COUNT(*) AS freq
+    			FROM Alignment
+    			GROUP BY pdb_id
+			) t;
+
+MySQL4:	SELECT pdb_id, COUNT(*) AS freq
+		FROM Alignment
+		GROUP BY pdb_id
+		HAVING COUNT(*) = (
+   			SELECT MAX(freq)
+    			FROM (
+        			SELECT pdb_id, COUNT(*) AS freq
+       			FROM Alignment
+        			GROUP BY pdb_id
+    			) t
+		)
+		ORDER BY pdb_id;
+Answer 4:	(1cgt,6)	(1ciu,6)	(1cyg,6)	(1d3ca,6)	(1qhpa,6)

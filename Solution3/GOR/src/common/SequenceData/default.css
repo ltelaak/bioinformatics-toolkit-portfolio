@@ -1,0 +1,87 @@
+body{
+  background-color: #013328;
+    font-family: Didot, sans-serif;
+    color: #100C0D;
+}
+
+.header{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin : 20px;
+}
+
+.main{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin : 20px;
+}
+
+.navigation{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    margin : 20px;
+    text-align: center;
+}
+
+.navigation ul{
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+}
+
+.navigation a{
+    text-decoration: none;
+    color: #100C0D;
+    font-weight: bold;
+}
+
+.out{
+  background-color: #E3DCD2;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px;
+  box-sizing: border-box;
+}
+
+.out pre{
+  margin: 0;
+  white-space: pre-wrap;  
+  overflow-wrap: anywhere;   
+  word-break: break-word;   
+}
+
+.ali{
+     background-color: #E3DCD2;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+.ali pre{
+  margin: 0;
+  white-space: pre;
+  font-family: monospace;
+}
+
+.seq-table {
+    border-collapse: collapse;
+    font-family: monospace;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.seq-table td {
+    padding: 3px 4px;
+    text-align: center;
+    min-width: 16px;
+}

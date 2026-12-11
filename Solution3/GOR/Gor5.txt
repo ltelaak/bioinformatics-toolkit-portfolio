@@ -1,0 +1,137 @@
+> 154l
+AS RTDCYGNVNRIDTTGASCKTAKPEGLSYCGVSASKKIAERDLQAMDRYKTIIKKVGEKLCVEPAVIAGIISRESHAGKVLKNGWGDRGNGFGLMQVDKRSHKPQGTWNGEVHITQGTTILINFIKTIQKKFPSWTKDQQLKGGISAYNAGAGNVRSYARMDIGTTHDDYANDVVARAQYYKQHGY
+SS CCCCCCCHHHCCCCCECHHHHCCCCCCCCEHHHHHHHHHHCHHHHHCCHHHHHHHHHHHCCCHHHHHHHHHHHHHHHCCCECCECCCCCEECCCCEECCCCCCCCCCCCHHHHHHHHHHHHHHHHHHHHHCCCCCHHHHHHHHHHHHHHCHHHCCCCCCCCCCCHHHCHHHHHHHHHHHHHHCCC
+1 KKKLMQEQAKLLKDQIKSGNITQYGIVTSTTSSGGTPSSTGGSYSGKYSSYINSAASKYNVDPALIAAVIQQESGFNAKARSGVGAMG-LMQLMPATAKSLGVNNAYDPYQNVMGGTKYLAQQLEKFGGNVEKALAAYNAGPGNVIKYGGIPETQNYVKKIMANYSKSLSSATSSIASYYTNNSA
+
+Stelle 1 ist header --> Protein
+Stelle 2 ist AA sequenz
+Stelle 3 ist Sekundärstruktur zur jeweiligen AA position
+Stelle 4 ist eine aligned sequence aus
+
+> 1acx
+AS APAFSVSPASGASDGQSVSVSVAAAGETYYIAQCAPVGGQDACNPATATSFTTDASGAASFSFTVRKSYAGQTPSGTPVGSVDCATDACNLGAGNSGLNLGHVALTFG
+SS CCEEEEECCCCCCCCCEEEEEEECCCCEEEEEEECEECCEECCCCCCCCEEECCCCCCCEEEEECCCEEEEECCCCCEEEEEECCCCCCEEEEECCCCCCCCCCCCCC
+1 APGVTVTPATGLSNGQTVTVSATTPGTVYHVGQCAVVEGVIGCDATTSTDVTADAAGKITAQLKVHSSFQAVVANGTPWGTVNCKVVSCSAGLGSDSGEGAAQAITFA
+2 SAAVSVSPATGLADGATVTVSASATSTSATALQCAILAGRGACNVAEFHDFSLSG-GEGTTSVVVRRSFTGYVPDGPEVGAVDCDTAPCEIVVGGNTGEYGNAAISFG
+3 APTATVTPSSGLSDGTVVKVAGAQAGTAYDVGQCAWVDGVLACNPADFSSVTADANGSASTSLTVRRSFEGFLFDGTRWGTVDCTTAACQVGLSDAAGNGPGVAISFN
+
+hier ab zeile 3 alignete sequenzen
+Ein alignment algoeithmus sucht zur referenz nach möglichst guten passenden Proteinen und alignt sie:
+"-" wird dort eingesetzt wo es am günstigsten ist.--> Alle haben die selbe Länge!!!!!!!
+
+-->Anzahl der homologen hängt von der Anzahl ähnlicher sequenzen ab , die es gibt.
+
+Also:
+Die aufgabe der GOR5 ist, nicht nur die SS von einer AA zu predicten, sondern es macht es für alle homologe
+die es zu dieser AA gibt.
+--> man gibt alle homologe der entsprevhenden gor1,3 oder 4 und kriegt für jede position eine prediction über
+die sekundärstruktur.
+GOR5 macht dann im pinzip nur das:
+es summiert die wahrscheinlichkeiten der speparaten Sequenzen und gibt dann das maximum als finales result für die pos aus
+..>sprich: es ist eine art validierung über mehrere homologe sequenzen.
+-->es nimmt an, dass homologe sequenzen ähnliche Sekundärstruktur haben.
+
+BSP:
+ Beispiel Spalte j:
+  Query    → P(H)=0.8, P(E)=0.1, P(C)=0.1
+  Homolog1 → P(H)=0.7, P(E)=0.2, P(C)=0.1
+  Homolog2 → P(H)=0.1, P(E)=0.1, P(C)=0.8
+  Homolog3 → P(H)=0.6, P(E)=0.3, P(C)=0.1
+
+  Summe  → P(H)=2.2, P(E)=0.7, P(C)=1.1  → Helix
+  gewinnt
+
+  Pro Sequenz, pro Position:
+   IS(H), IS(E), IS(C) berechnen → Softmax → P(H),
+   P(E), P(C)
+
+   Dann pro Alignment-Spalte summieren:
+   P(H)_gesamt = P(H)_query + P(H)_homolog1 +
+   P(H)_homolog2 + ...
+   P(E)_gesamt = P(E)_query + P(E)_homolog1 +
+   P(E)_homolog2 + ...
+   P(C)_gesamt = P(C)_query + P(C)_homolog1 +
+   P(C)_homolog2 + ...
+
+   Maximum gewinnt:
+   max(P(H)_gesamt, P(E)_gesamt, P(C)_gesamt) → H, E
+    oder C
+
+Für 154l.aln:
+Query    → R  T  D  C  Y  ...
+Homolog1 → K  K  K  L  M  ...  (verschiedene AAs!)
+
+  GOR IV auf beide separat (verschiedene AAs →   verschiedene Scores):
+
+  Query (RTDCY...):
+    HP: 1  2  0  0  3
+    EP: 2  3  1  1  4
+    CP: 6  4  8  8  2
+
+  Homolog1 (KKKLM...):
+    HP: 4  4  3  2  1
+    EP: 1  1  1  3  2
+    CP: 4  4  5  4  6
+
+  Summieren (beide ohne Gap an diesen Positionen):
+
+           Pos1  Pos2  Pos3  Pos4  Pos5
+  HP_sum:   5     6     3     2     4
+  EP_sum:   3     4     2     4     6
+  CP_sum:   10    8     13    12    8
+
+  Prediction: C    C     C     C     C
+
+--> Man summiert P(H),P(E),P(C) pro spalte für alle sequenzen.
+-->Vergleich: höhste gewinnt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ansatz: BSP
+Die Referenz sagt: an Position 4 ist H.
+Das Alignment sagt: welche Aminosäuren kommen an der entsprechenden Position bei Homologen häufig vor.
+Daraus lernst du: „für Helix an dieser Stelle sind diese Aminosäuren (oder Eigenschaften) typisch“.
+mit der annahme dass ähnliche sequenzen oft ähnluche SS haben
+
+-->Wenn Sequenzen homolog sind und korrekt aligned, dann entsprechen sich die Positionen funktionell/strukturell genug,
+dass die Aminosäure-Verteilung dort hilfreiche Hinweise für die SS der Referenz liefert.
+
+
+Ws genau macht GOR5:
+wir brauchen kein seperates training, da es das trainierte GOR 1,3,4 model nimmt
+Unterschied zu den anderen: Anstatt die Scores nur basiert auf einer Sequenz(referenz) zu geben,
+Liest GOR5 die .aln files und berechnet für jede fensterposition den häufigkeitsvektor aller AA der homologen an dieser pos und setzt
+das ins verhältnis zu allen AA.
+
+BSP:
+Beispiel Position m=5:
+  - GOR I sieht: K → lookup I(Helix, K, m=5)
+  - GOR V sieht:K=60%, R=20%,Q=10%, ... →0.6*I(Helix,K,m=5)+0.2*I(Helix,R,m=5)+0.1*I(Helix,Q,m=5)
+   + ...
+  -->also wir multiplizieren die relative häufigkeit des vorkommens einer AA mit dem wert , den wir zu dieser position mit dieser AA kennen
+  --> also gehen wir die matrizen in unserem beispel durch und suchen nach (wo war K an stelle 5 mit helix), (wo war R an stelle 5 mit Helix) etc
+  und das wird dann multipliziert mit den entsprechenden häufigkeiten
+
+
+

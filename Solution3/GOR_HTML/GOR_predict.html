@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>GOR Prediction</title>
+        <link rel="stylesheet" href="main.css">
+    </head>
+    <body>
+        <form action="gor_cgi.py" method="post" enctype="multipart/form-data">
+        <section class = "header">
+            <h1>GOR Predict</h1>
+        </section>
+        
+        <section class = "parameter">    
+            <div class = "parametercontainer">
+                <h2>Parameterauswahl:</h2>
+                <div class="pararow">
+                    <!-- Algorithmus auswahl -->
+                    <div class="input-para">
+                        <label for="input-type">Wie m&ouml;chten Sie die Sequenzen eingeben?</label>
+                        <select name="input_method" id="input-type" onchange="handleInputSelection(this.value)">
+                            <option value="none">-- Bitte w&auml;hlen --</option>
+                            <option value="text">Manuelle Eingabe</option>
+                            <option value="fasta">.fasta Datei hochladen</option>
+                            <option value="fasta_text">FASTA-Text eingeben</option>
+                            <option value="aln">.aln Ordner hochladen</option>
+                        </select>
+                    </div>
+
+                    <div id="input-text" class="input-section">
+                        <label for="id-text-feld">IDs manuell eingeben:</label>
+                        <textarea name="manual_ids" id="id-text-feld" rows="5" cols="40" placeholder="z.B. 1TIM, P68871"></textarea>
+                    </div>
+
+                    <div id="input-fasta" class="input-section">
+                        <label>FASTA Datei ausw&auml;hlen:</label>
+                        <input name="fasta_input" type="file" accept=".fasta, txt">
+                    </div>
+
+                    <div id="input-fasta-text" class="input-section">
+                    <label>FASTA-Sequenz direkt eingeben:</label>
+                    <textarea name="fasta_text" rows="8" cols="60"
+                       placeholder=">Protein_ID&#10;MVHLTPEEKS..."></textarea>
+                    </div>
+
+
+                    <div id="input-aln" class="input-section">
+                        <label>Ordner mit .aln Dateien ausw&auml;hlen:</label>
+                        <label>ACHTUNG: .aln Dateien m&uumlssen im Format [pdb_id].aln benannt sein.</label>
+                        <input name="aln_dir" type="file" webkitdirectory directory multiple>
+                    </div>
+
+                    <div id="database-selection" style="display: none;" class="para">   
+                    <h3>Datenbank ausw&auml;hlen:</h3>
+                        <div class="group">
+                            <div class="label">
+                                <input type="radio" name = "db_type" value = "pdb" checked >PDB</li>
+                            </div>
+                            <div class="label">
+                                <input type="radio" name = "db_type" value = "uniprot" >UniProt</li>
+                            </div>
+                            <div class="label">
+                                <input type="radio" name = "db_type" value = "own_db">Eigene Datenbank</li>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="pararow">
+                    <div class = "para">
+                        <h3>Model ausw&auml;hlen:</h3>
+                        <div class="modelinputs">
+                            <div><input type="radio" name="training-model" value="cb513" checked>CB513</div>
+                            <div><input type="radio" name="training-model" value="hobohm97">hobohm97</div>
+                            <div style="margin: 15px 0; font-weight: bold;">-- ODER --</div>
+                            <div><input type="file" name="seclib_training_file" accept =".seclib .db .txt"></div>
+                        </div>
+                    </div>
+
+                    <div class = "para">
+                        <h3>GOR Methode ausw&auml;hlen:</h3>
+                        <div class="modelinputs">
+                            <div id="gor-1"><input type="radio" name="gor_method" value="gor1" checked>GOR 1</div>
+                            <div id="gor-3"><input type="radio" name="gor_method" value="gor3">GOR 3</div>
+                            <div id="gor-4"><input type="radio" name="gor_method" value="gor4">GOR 4</div>
+                            <div id="gor-5-1" style="display: none;"><input type="radio" name="gor_method" value="gor5gor1">GOR 5 | 1</div>
+                            <div id="gor-5-3" style="display: none;"><input type="radio" name="gor_method" value="gor5gor3">GOR 5 | 3</div>
+                            <div id="gor-5-4" style="display: none;"><input type="radio" name="gor_method" value="gor5gor4">GOR 5 | 4</div>  
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="para">
+                    <h3>Weitere Optionen:</h3>
+                    <div class="options">
+                        <div id="val-checkbox"><input type="checkbox" name="validation-checkbox">Perform Validation</div>
+                        <div><input type="checkbox" name="confidences-checkbox">Display Prediction Confidences</div>
+                        <div><input type="checkbox" name="postprocessing-checkbox">Perform Post-Processing</div>
+                    </div>
+                </div>
+
+                <input type="submit" name="submit">
+        </section>
+        
+        <nav class = "navigation">
+            <h2>Navigation:</h2>
+            <ul>
+                <li><a href="mainWebsite.html">GOR Main Page</a></li>
+                <li><a href="GOR_main.html">GOR Main Page</a></li>
+                <li><a href="tool1.html">Tool 1</a></li>
+                <li><a href="tool2.html">Tool 2</a></li>
+                <li><a href="tool3.html">Tool 3</a></li>
+            </ul>
+        </nav>
+
+        <script>
+            function handleInputSelection(selectedValue) {
+                hideAllInputs();
+
+                switch (selectedValue) {
+                    case 'text':
+                        showTextInput();
+                        break;
+                    case 'fasta':
+                        showFastaInput();
+                        break;
+                    case 'aln':
+                        showAlnInput();
+                        break;
+                    case 'fasta_text':
+                        showFastaTextInput();
+                        break;
+                    case 'none':
+                        hideAllInputs();
+                        break;
+                    
+
+                }
+            }
+
+            function hideAllInputs() {
+                document.getElementById('input-fasta-text').style.display = 'none';
+                document.getElementById('input-text').style.display = 'none';
+                document.getElementById('input-fasta').style.display = 'none';
+                document.getElementById('input-aln').style.display = 'none';
+                document.getElementById('database-selection').style.display = 'none';
+                document.getElementById('gor-5-1').style.display = 'none';
+                document.getElementById('gor-5-3').style.display = 'none';
+                document.getElementById('gor-5-4').style.display = 'none';
+                document.getElementById('gor-1').style.display = 'flex';
+                document.getElementById('gor-3').style.display = 'flex';
+                document.getElementById('gor-4').style.display = 'flex';
+                document.getElementById('val-checkbox').style.display = 'flex'
+            }
+
+            function showTextInput() {
+                document.getElementById('input-text').style.display = 'flex';
+                document.getElementById('database-selection').style.display = 'flex';
+                document.getElementById('val-checkbox').style.display = 'flex'
+            }
+
+            function showFastaInput() {
+                document.getElementById('input-fasta').style.display = 'flex';
+                document.getElementById('val-checkbox').style.display = 'none' 
+            }
+
+            function showAlnInput() {
+                document.getElementById('input-aln').style.display = 'flex';
+                document.getElementById('gor-5-1').style.display = 'flex';
+                document.getElementById('gor-5-3').style.display = 'flex';
+                document.getElementById('gor-5-4').style.display = 'flex';
+                document.getElementById('gor-1').style.display = 'none';
+                document.getElementById('gor-3').style.display = 'none';
+                document.getElementById('gor-4').style.display = 'none';
+                document.getElementById('val-checkbox').style.display = 'flex'
+            }
+            function showFastaTextInput(){
+                document.getElementById('input-fasta-text').style.display = 'flex';
+                document.getElementById('val-checkbox').style.display = 'none';
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,42 @@
+- 2000 Zufällige Sequenzen von bioclient8 mit:
+    find /mnt/extstud/praktikum/bioprakt/Data/DSSP/ -type f ! -name "cleardssp" | shuf -n 2000 | xargs -I {} cp {} ./
+  in temporären Ordner gespeichert und dann:
+    scp -r poock@bioclient8.bio.ifi.lmu.de:/mnt/extstud/praktikum/bioprakt/progprakt-12/Solution3/GOR/test_set Solution3/GOR/test_set
+
+- Aufrufen des Skriptes create_seclib.py:
+    python3 Solution3/GOR/create_seclib.py 
+        --dir-path /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/test_set/test_set_2000 
+        --output /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/test_set/test_set_2000.seclib
+
+- Entfernen der Leerzeichen nach > mit format_fasta.py:
+    python3 /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/python_scripts/format_fasta.py 
+        --fasta /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/train_data/cb513.fasta
+
+- Entfernen der ähnlichen Sequenzen (> 30% seq similarity mit CB513.fasta) aus test_set_2000.fasta:
+    mmseqs easy-search ../test_set/test_set_2000.fasta ../train_data/cb513.fasta mmseqs_hits.tsv tmp/ --min-seq-id 0.3 -c 0.8
+
+- Speichern aller zu löschenden ids:
+    awk '{print $1}' mmseqs_hits.tsv | sort -u > exclude_ids.txt                                                        
+
+- Löschen dieser ids aus test_set_2000.fasta:
+    python3 /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/python_scripts/remove_ids_from_fasta.py 
+        --fasta /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/test_set/test_set_2000.fasta 
+        --exclude /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/clustering/exclude_ids.txt 
+        --out-fasta /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/test_set/test_set_excl.fasta
+
+- Clustern innerhalb des Test Sets:
+    mmseqs easy-cluster ../test_set/test_set_excl.fasta clusterRes tmp --min-seq-id 0.3 -c 0.8
+
+- Konvertieren des mmseqs easy-cluster outputs in eine Fasta mit allen räpresentativen Sequenzen:
+    python3 /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/python_scripts/convert_mmseqs_cluster_fasta.py 
+        --mmseqs-fasta /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/clustering/clusterRes_all_seqs.fasta 
+        --out-fasta /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/clustering/clusterRes_final.fasta
+
+- Konvertieren dieser finalen fasta in seclib:
+    python3 /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/python_scripts/fasta_to_seclib.py 
+        --fasta /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/clustering/clusterRes_final.fasta 
+        --ref /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/test_set/test_set.seclib 
+        --out /Users/daniel/Desktop/Uni/blockteil-gruppe-12/Solution3/GOR/test_set/clustered_test_set.seclib
+
+
+--> 1245 Sequenzen

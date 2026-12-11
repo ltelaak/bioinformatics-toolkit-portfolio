@@ -1,0 +1,148 @@
+
+body{
+    background-color: #013328;
+    font-family: Didot, sans-serif;
+    color: #100C0D;
+}
+
+
+.header{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin : 20px;
+}
+
+.members{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    margin : 20px;
+    text-align: center;
+}
+
+.membercontainer{
+    display : flex;
+    flex-direction : row;
+    flex-wrap: wrap;
+    align-items : center;
+    gap : 40px;
+    justify-content: center;
+}
+
+.membercontainer ul{
+    list-style-type: none;
+    padding: 0;
+}
+
+.member{
+    background-color: #C9B6A6;
+    padding : 20px;
+    border-radius: 10px;
+}
+
+.imagecontainer img{
+    max-width: 600px;
+    width: 600px;
+    height : auto;
+    border-radius: 20px;
+    border : 4px solid #013328;
+    margin : 20px;
+}
+
+.leitung{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    margin : 20px;
+}
+
+.navigation{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    margin : 20px;
+    text-align: center;
+}
+
+.navigation ul{
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+}
+
+.navigation a{
+    text-decoration: none;
+    color: #100C0D;
+    font-weight: bold;
+}
+
+.gorhub{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    margin : 20px;
+    text-align: center;
+}
+
+.gornavigation ul{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+.gornavigation li{
+    width: 25%;
+    padding: 20px;
+}
+
+.gornavigation a{
+    text-decoration: none;
+    color: #100C0D;
+    font-weight: bold;
+}
+
+.gornavitem{
+    background-color: #757474;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.parametercontainer{
+    background-color: #E3DCD2;
+    padding : 20px;
+    border-radius: 10px;
+    margin : 20px;
+}
+
+.label{
+    padding: 5px;
+}
+
+.para{
+    background-color: #757474;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.pararow{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.group{
+    gap: 50px;
+}
+
+.modelinputs{
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}

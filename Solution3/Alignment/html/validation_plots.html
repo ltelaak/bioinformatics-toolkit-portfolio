@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation – NW vs. Gotoh</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .section-block {
+            background-color: #C9B6A6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+        .section-block h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.0rem;
+            font-weight: bold;
+        }
+        .img-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .img-row img {
+            flex: 1;
+            min-width: 200px;
+            width: 0;
+            height: auto;
+            border-radius: 8px;
+            border: 3px solid #013328;
+            display: block;
+        }
+        .caption {
+            background-color: #E3DCD2;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-top: 4px;
+        }
+        .section-title {
+            text-align: center;
+            margin: 32px 0 16px 0;
+            font-size: 1.15rem;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Evaluation &ndash; NW vs. Gotoh</h1>
+        <p>Testset: 3318 HOMSTRAD-Paare · max. 3 Paare/Familie · 4 Substitutionsmatrizen</p>
+    </div>
+
+    <div class="parameter">
+
+        <!-- ── 1 BENCHMARK ── -->
+        <h2 class="section-title">1 · Benchmark: Rekursiv vs. DP</h2>
+        <div class="section-block">
+            <div class="img-row">
+                <img src="/Solution3/Alignment/src/output/benchmark_logy.png" alt="Benchmark log-y">
+                <img src="/Solution3/Alignment/src/output/benchmark_log_both.png" alt="Benchmark log-log">
+            </div>
+            <div class="caption">
+                Rekursiv O(3<sup>n</sup>) &nbsp;·&nbsp;
+                DP O(n<sup>2</sup>)
+            </div>
+        </div>
+
+        <!-- ── 2 PARAMETER TUNING ── -->
+        <h2 class="section-title">2 · Parameter-Tuning</h2>
+        <div class="section-block">
+            <h2>Gotoh – affine Gap-Kosten</h2>
+            <div class="img-row">
+                <img src="/Solution3/Alignment/src/vali/results/plots/hyperparameter_test_max_3_family/plot_bonus_gotoh_open.png" alt="Gotoh gap_open">
+                <img src="/Solution3/Alignment/src/vali/results/plots/hyperparameter_test_max_3_family/plot_bonus_gotoh_extend.png" alt="Gotoh gap_extend">
+            </div>
+            <div class="caption" style="margin-bottom: 18px;">
+                <strong>Beste Werte: gap_open = −12</strong> &nbsp;·&nbsp; <strong>gap_extend = −1</strong>
+            </div>
+
+            <h2>NW – linearer Gap</h2>
+            <div class="img-row">
+                <img src="/Solution3/Alignment/src/vali/results/plots/hyperparameter_test_max_3_family/plot_bonus_nw_gap.png"
+                     alt="NW gap penalty">
+            </div>
+            <div class="caption">
+                <strong>Bester Wert: gap = −6</strong>
+            </div>
+        </div>
+
+        <!-- ── 3 SENSITIVITY + SPECIFICITY ── -->
+        <h2 class="section-title">3 · Alignment-Qualität</h2>
+        <div class="section-block">
+            <div class="img-row">
+                <img src="/Solution3/Alignment/src/vali/results/plots/max_3_per_family/plot_line_sensitivity.png" alt="Sensitivity">
+                <img src="/Solution3/Alignment/src/vali/results/plots/max_3_per_family/plot_line_specificity.png" alt="Specificity">
+            </div>
+            <div class="caption">
+                Gotoh (solid) &gt; NW (gestrichelt) &nbsp;·&nbsp;
+                PAM250 / Dayhoff beste Matrizen
+            </div>
+        </div>
+
+        <!-- ── 4 COVERAGE + MSE ── -->
+        <h2 class="section-title">4 · Coverage &amp; Shift-Fehler</h2>
+        <div class="section-block">
+            <div class="img-row">
+                <img src="/Solution3/Alignment/src/vali/results/plots/max_3_per_family/plot_line_coverage.png" alt="Coverage">
+            </div>
+            <div class="img-row">
+                <img src="/Solution3/Alignment/src/vali/results/plots/max_3_per_family/plot_line_mse.png" alt="MSE">
+                <img src="/Solution3/Alignment/src/vali/results/plots/max_3_per_family/plot_line_inv_mse.png" alt="Inv. MSE">
+            </div>
+            <div class="caption">
+                Coverage hoch über alle Bins &nbsp;·&nbsp;
+                MSE / Inv. MSE fallen gegen 0 mit steigender Identität
+            </div>
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <a href="index.html">&larr; Zurück zur Hauptseite</a>
+    </div>
+
+</body>
+</html>

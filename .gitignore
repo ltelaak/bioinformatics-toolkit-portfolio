@@ -1,0 +1,54 @@
+.DS_Store
+*/.DS_Store
+Data/DSSP
+Data/PDB
+.idea/
+.idea/*
+blockteil-gruppe-12.iml
+*.iml
+*.xml
+out/
+out/*
+*.jar
+Solution3/GOR/plots/
+Solution3/GOR/clustering/
+Data/
+Solution3/GOR/cv_files/
+Solution3/GOR/datasets/hobohm97/DSSP/
+Solution3/GOR/datasets/cb513/CB513MultipleAlignments/
+Solution3/GOR/datasets/test_set/dssps
+Solution3/GOR/datasets/cb513/CB513MultipleAlignments_head
+
+# Generated files
+*.sam
+*.class
+*.pyc
+__pycache__/
+.venv/
+.vscode/
+
+# Internal documents
+ArbeitsverteilungGruppe12.xlsx
+~$*.xlsx
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Generated HTML reports
+/test_output.html
+/Solution3/GOR_HTML/test_output.html
+/Solution3/GOR_HTML/predict_chunk.html
+/Solution3/GOR_HTML/validate_finalVersion.html
+
+# Private project information
+/Solution1/Assignment3/images/gruppenbild.jpeg
+/website_link.txt
+/Solution1/Assignment3/images/gruppenbild.jpeg
+/Solution1/Assignment12/test.ipynb

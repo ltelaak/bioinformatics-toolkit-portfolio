@@ -1,0 +1,125 @@
+Proteine !!!!!!
+
+
+wir können schon mehrere pdbs einscannen und als bild ausgeben.
+
+
+1.Distanz von Ca zu Cb(c-Atome) der ersten und letzten AS
+HELIX records ab zeile 458:
+
+HELIX    1   1 PRO A    4  SER A   35  1                                  32    
+HELIX    2   2 PRO A   37  TYR A   42  5                                   6    
+HELIX    3   3 ALA A   53  ALA A   71  1                                  19    
+HELIX    4   4 MET A   76  ALA A   79  1                                   4    
+das ist inhalt der pdb nach dem header(hier geht die 3d struktur info los)(im header steht quelle, sequenz etc)
+ 
+Das sind infos über helizes: BSP: 1.zeile:
+
+helix 1 = ID
+PRO = 1.AS ist Prolin
+A = Kette A 
+4 =Helix beginnt bei AS 4
+
+SER= letzte AS der Helix
+A = Kette A 
+35= Helix endet bei AS 35
+
+1= Typ 1, also alpha helix (5 ist spezial typ)
+
+32= Länge
+
+
+ATOM records ab zeile 512:
+
+ATOM      1  N   VAL A   1      10.720  19.523   6.163  1.00 21.36           N  
+ATOM      2  CA  VAL A   1      10.228  20.761   6.807  1.00 24.26           C  
+ATOM      3  C   VAL A   1       8.705  20.714   6.878  1.00 18.62           C  
+ATOM      4  O   VAL A   1       8.164  20.005   6.015  1.00 19.87           O  
+ATOM      5  CB  VAL A   1      10.602  22.000   5.966  1.00 27.19           C  
+ATOM      6  CG1 VAL A   1      10.307  23.296   6.700  1.00 31.86           C  
+ATOM      7  CG2 VAL A   1      12.065  21.951   5.544  1.00 31.74           C  
+
+Das hier entspricht der kompletten AS Valin 
+  
+
+Schema: erst alle Atome von AS1, ...., bis zur letzten Aminosäure
+
+Inhalt über Atome in pdb
+
+BSP:
+atom 1= ID
+N = Stickstoff atom
+VAl= Aminosäure Valin 
+A = Kette A 
+1= resseq nummer (hier 1. aminosäure)!!!!!!wenn man hier also eine helix von oben sucht mss man bei resseq 4 anfangen!!!!!
+10.720= x koordinate
+19.523= y-koordinate
+6.163 = z-koordinate
+
+1.00= atom zu 100% an diese LOCATION
+...
+
+
+
+SUCHE!!!!:
+Abstand zwischen der einzelnen C-Atome Ca und Cb der ersten und letzten AS:
+CA (c alpha) atom trägt seitenkette= entry bei Atom mit CA
+CB (c beta) atom = erstes atom der seitenkette 
+
+Also: Für CA:
+abstand entry 2 zu entry 4364
+
+Für CB:
+abstand entry 5 zu entry 4367
+
+
+für letzte AS:
+
+ATOM   4363  N   HIS D 146       8.017  -8.391  28.269  1.00 11.76           N  
+ATOM   4364  CA  HIS D 146       6.556  -8.395  28.359  1.00 13.72           C  
+ATOM   4365  C   HIS D 146       6.095  -7.148  29.081  1.00 10.85           C  
+ATOM   4366  O   HIS D 146       6.927  -6.390  29.613  1.00 13.95           O  
+ATOM   4367  CB  HIS D 146       6.089  -9.702  29.047  1.00 13.64           C  
+ATOM   4368  CG  HIS D 146       6.548  -9.658  30.489  1.00 17.68           C  
+ATOM   4369  ND1 HIS D 146       5.716  -9.212  31.497  1.00 16.56           N  
+ATOM   4370  CD2 HIS D 146       7.731  -9.936  31.069  1.00 17.67           C  
+ATOM   4371  CE1 HIS D 146       6.387  -9.241  32.655  1.00 20.04           C  
+ATOM   4372  NE2 HIS D 146       7.623  -9.674  32.407  1.00 18.57           N  
+ATOM   4373  OXT HIS D 146       4.887  -6.815  29.117  1.00 12.80           O  
+TER    4374      HIS D 146   
+
+
+AUFGABE ANTEIL AS IN SEKUNDÄRSTRUKTUR ZU ALLEN AS:
+
+BSP:
+HELIX    1   1 PRO A    4  SER A   35  1                                  32    
+HELIX    2   2 PRO A   37  TYR A   42  5                                   6    
+HELIX    3   3 ALA A   53  ALA A   71  1                                  19    
+HELIX    4   4 MET A   76  ALA A   79  1                                   4    
+HELIX    5   5 SER A   81  HIS A   89  1                                   9    
+
+hier sehen wir, dass Helix 1 bei AS 4 anfängt und bei AS 35 aufhört.
+--> also filtern wir wie viele Dazwischen liegen
+Wiederhlen für alle helizes--> Anzahl alles AS in helizes
+Das dann geteilt durch alle AS(mit bekannten koordinaten), spricht alle AS in ATOM
+
+SHEET    1  S1 2 THR A   1  CYS A   4  0                                        
+SHEET    2  S1 2 CYS A  32  ILE A  35 -1            
+
+auch sekundärstruktur, wird identisch behandelt
+ABER: leicht verschoben--> andere zähler
+
+beim 1.: Anfang bei 1, Ende bei 4
+
+
+
+
+
+
+
+
+
+
+
+
+
