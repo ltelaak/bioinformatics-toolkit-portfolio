@@ -270,6 +270,22 @@ cp .env.example .env
 Some scripts additionally require external scientific tools,
 datasets or a configured database.
 
+## Authors and Contributions
+
+This project was developed collaboratively by:
+
+- [Luis Telaak](https://github.com/ltelaak)
+- [Neo Mehmedinovic](https://github.com/Neo-Meh)
+- [David H. Nar](https://github.com/davidav4000)
+- [Daniel Poock](https://github.com/poockdaniel)
+
+The original toolkit is a shared team achievement.
+My individual contributions are described in the
+"My Contributions" section above.
+
+This repository represents a portfolio-oriented
+version of the original academic project.
+
 ## Project Context and Limitations
 
 This repository originates from a collaborative university
