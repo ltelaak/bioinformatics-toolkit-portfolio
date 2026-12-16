@@ -21,6 +21,15 @@ args = parser.parse_args()
 sum_path = args.sum_path
 out_path = args.out_path
 
+def as_number(text):
+    """Parse a score, accepting a comma as the decimal separator.
+
+    The Java validator formats numbers with the JVM's locale, so on a German
+    system a summary reads "53,3" rather than "53.3".
+    """
+    return float(text.replace(',', '.'))
+
+
 def read_sum(sum_path):
     data = {'score': ['Q3', 'QH', 'QE', 'QC', 'SOV', 'SOV_H', 'SOV_E', 'SOV_C'],
             'mean': [], 'std': [], 'min': [], 'max': [], 'median': [], 'q5': [], 'q95': []}
@@ -29,13 +38,13 @@ def read_sum(sum_path):
             if line.startswith('Score') or not line.strip():
                 continue
             entry_list = line.split()
-            data['mean'].append(float(entry_list[1]))
-            data['std'].append(float(entry_list[2]))
-            data['min'].append(float(entry_list[3]))
-            data['max'].append(float(entry_list[4]))
-            data['median'].append(float(entry_list[5]))
-            data['q5'].append(float(entry_list[6]))
-            data['q95'].append(float(entry_list[7]))
+            data['mean'].append(as_number(entry_list[1]))
+            data['std'].append(as_number(entry_list[2]))
+            data['min'].append(as_number(entry_list[3]))
+            data['max'].append(as_number(entry_list[4]))
+            data['median'].append(as_number(entry_list[5]))
+            data['q5'].append(as_number(entry_list[6]))
+            data['q95'].append(as_number(entry_list[7]))
     return data
 
 def plot_sum(sum_path, out_path):

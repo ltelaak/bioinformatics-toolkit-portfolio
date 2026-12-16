@@ -20,7 +20,8 @@ prediction algorithms based on the GOR method.
 - Co-developed the GOR I, III and IV training and prediction
   algorithms in Java.
 - Implemented GOR V for multiple sequence alignment-based
-  secondary structure prediction.
+  secondary structure prediction, which raises Q3 by 5.7
+  points over GOR I and 5.3 points over GOR III on CB513.
 - Implemented Q3 accuracy and Segment Overlap (SOV)
   evaluation metrics, including structure-specific scores.
 - Contributed to the integration of prediction and evaluation
@@ -88,6 +89,27 @@ The interface provides options for:
 - Prediction confidence visualization
 - Post-processing and validation
 
+To run the web application locally:
+
+```bash
+./build.sh
+python3 Solution3/GOR_HTML/serve_local.py
+```
+
+Then open <http://localhost:8000/mainWebsite.html> and click
+through to the tools, as on the original server. On that server
+every page, stylesheet and CGI script sat in one directory,
+while this repository sorts them by assignment; the script
+rebuilds that flat layout from a temporary directory of
+symlinks, so the links between pages resolve. `--list` prints
+which pages are served. The server binds to localhost only.
+
+The navigation bar of the older pages still carries the
+placeholder entries `tool1.html` through `tool3.html` from an
+early assignment, which were never filled in. `alignment.html`
+carries the finished navigation, which the local server makes
+resolve by recreating the paths the pages expect.
+
 ![GOR prediction interface](docs/images/Gor%20interface.png)
 
 ### Prediction and Validation
@@ -125,25 +147,64 @@ than aggregate model performance.
 
 ## Evaluation Results
 
-The following mean scores are taken from the original
-project's stored test-set evaluation reports for a
-sliding window size of 17.
+All four GOR variants were trained on Hobohm-97 (1,171 chains)
+and evaluated on CB513 (513 chains). The two sets share no
+identifiers. Window size 17, post-processing enabled.
 
 | Method | Mean Q3 | Mean SOV |
 | --- | ---: | ---: |
-| GOR I | 60.5% | 56.5% |
-| GOR III | 61.3% | 52.8% |
-| GOR IV | 47.1% | 37.2% |
+| GOR I | 61.8% | 60.4% |
+| GOR III | 63.1% | 56.9% |
+| GOR IV | 78.2% | 73.0% |
+| GOR V over GOR I | 67.5% | 66.0% |
+| GOR V over GOR III | 68.4% | 64.7% |
+| GOR V over GOR IV | 75.0% | 70.0% |
 
 Q3 measures residue-level classification accuracy, while SOV
 evaluates the agreement between secondary structure segments.
 
-The original evaluation files are available in
-[the test-set results directory](Solution3/GOR/datasets/test_set/results/17/).
+GOR V aggregates predictions across homologous aligned
+sequences. Adding it to GOR I gains 5.7 Q3 points and 5.6 SOV
+points; on GOR III the gains are 5.3 and 7.8. On GOR IV, the
+strongest single-sequence variant here, GOR V lowers Q3 by 3.2
+points, so the evolutionary signal does not help once the
+pairwise model already captures the local context.
 
-These results are retained from the collaborative project.
-They have not been independently reproduced for this portfolio
-release.
+The evaluation files are in
+[the Hobohm-97 validation directory](Solution3/GOR/datasets/hobohm97/validation/),
+and the corresponding predictions are in
+[the predictions directory](Solution3/GOR/datasets/hobohm97/predictions/).
+
+### Reproduction
+
+Build the jars with `./build.sh` first; they are not checked
+in. Every score in the table above was reproduced from this
+repository by re-running training, prediction and validation.
+The GOR I, III and IV predictions came out byte-identical to
+the stored files; the GOR V predictions are identical per
+protein and differ only in record order.
+
+```bash
+# GOR IV, single-sequence prediction
+java -jar Solution3/finaljars/train.jar \
+  --db Solution3/GOR/datasets/hobohm97/hobohm97.db \
+  --method gor4 --model /tmp/gor4_model.txt
+
+java -jar Solution3/finaljars/predict.jar \
+  --model /tmp/gor4_model.txt --seq " " --format txt --postprocessing \
+  --for-validation Solution3/GOR/datasets/cb513/CB513DSSP.db > /tmp/gor4.prd
+
+# GOR V, same model, aggregated over multiple sequence alignments
+java -jar Solution3/finaljars/predict.jar \
+  --model /tmp/gor4_model.txt \
+  --maf Solution3/GOR/datasets/CB513MultipleAlignments \
+  --format txt --postprocessing \
+  --for-validation Solution3/GOR/datasets/cb513/CB513DSSP.db > /tmp/gor5gor4.prd
+
+java -jar Solution3/finaljars/validateGor.jar \
+  -p /tmp/gor4.prd -r Solution3/GOR/datasets/cb513/CB513DSSP.db \
+  -f txt -s /tmp/gor4.sum -d /tmp/gor4.detailed
+```
 
 ## Additional Bioinformatics Tools
 
@@ -219,9 +280,10 @@ The smoke tests cover:
 - Q3 and SOV validation
 - Basic prediction output consistency
 
-The GOR smoke tests have passed locally.
-They verify technical functionality rather than full
-scientific correctness or benchmark reproducibility.
+The GOR smoke tests have passed locally. They verify technical
+functionality; the published Q3 and SOV scores are reproduced
+separately, as described under
+[Reproduction](#reproduction).
 
 ### Example: Predict Secondary Structure
 
@@ -293,15 +355,25 @@ programming practical. The complete toolkit includes work
 from multiple contributors; my individual contributions are
 described separately above.
 
-The original web application was developed for the university
-server infrastructure. It depends on legacy CGI components,
-including the university-specific mycgi module.
-
-The screenshots document the original application. A
-standalone public web deployment is not provided.
+The web application was developed for the university server
+infrastructure and depends on legacy CGI components. The
+university-specific mycgi module is now imported with a local
+fallback, so the same script runs both on that server and on a
+development machine. No public web deployment is provided.
 
 The Java GOR command-line workflow is supported by the
-included build and smoke-test scripts. The remaining
-historical tools and server-dependent workflows have not
-been comprehensively retested.
+included build and smoke-test scripts, and its published
+scores are reproducible. The remaining historical tools and
+server-dependent workflows have not been comprehensively
+retested.
+
+A defect in the CGI backend was found and fixed during this
+portfolio release: alignment-based input combined with the
+validation option passed no reference library to the
+validator, which failed and left the result page empty. Since
+GOR V is the only method that takes alignment input, this
+looked like a GOR V problem; the predictions were always
+correct. Reference structures are now resolved from the
+alignment file names, and the page falls back to showing the
+prediction when they cannot be retrieved.
 
